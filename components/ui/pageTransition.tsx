@@ -26,7 +26,7 @@ const pageTransition = {
 	type: 'tween',
 	ease: 'easeInOut',
 	duration: 0.2,
-};
+} as const;
 
 export default function PageTransition({ children }: PageTransitionProps) {
 	return (
