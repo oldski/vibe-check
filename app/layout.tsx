@@ -8,6 +8,7 @@ import { VibeHeaderProvider } from "@/contexts/vibeHeaderContext";
 import { ToastProvider } from "@/contexts/toastContext";
 import ToastContainer from "@/components/ui/toastContainer";
 import localFont from "next/font/local";
+import { GoogleAnalytics } from "@next/third-parties/google";
 
 const defaultUrl = process.env.VERCEL_URL
   ? `https://${process.env.VERCEL_URL}`
@@ -89,6 +90,9 @@ export default function RootLayout({
           "fixed z-[-1] inset-0"
         )}/>
       </body>
+      {process.env.NEXT_PUBLIC_GA_ID && (
+        <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
+      )}
     </html>
   );
 }
